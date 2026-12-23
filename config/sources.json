@@ -1,0 +1,7 @@
+[
+  {"id":"zenn","name":"Zenn","category":"開発","language":"ja","enabled":true,"url":"https://zenn.dev/feed"},
+  {"id":"aws","name":"AWS Japan","category":"クラウド","language":"ja","enabled":true,"url":"https://aws.amazon.com/jp/blogs/news/feed/"},
+  {"id":"ipa","name":"IPA","category":"セキュリティ","language":"ja","enabled":true,"url":"https://www.ipa.go.jp/security/rss/alert.rdf"},
+  {"id":"openai","name":"OpenAI","category":"AI","language":"en","enabled":true,"url":"https://openai.com/news/rss.xml"},
+  {"id":"vscode","name":"VS Code","category":"OSS","language":"en","enabled":true,"repository":"microsoft/vscode"}
+]
