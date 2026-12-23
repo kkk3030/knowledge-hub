@@ -1,19 +1,28 @@
-# Knowledge Hub
+# [Knowledge Hub](https://kkk3030.github.io/knowledge-hub/)
 
-IT、AI、サイバーセキュリティ、OSS、クラウドの新着情報を一か所で読める、日本語の情報収集ポータルを目指しています。利用者は購読設定をせずに、ブラウザから記事を探せる想定です。
+技術記事や公式発表を新着順に読める日本語ポータルです。キーワード、カテゴリ、配信元、タグを組み合わせて検索できます。タイトルを選ぶと原文が開きます。
 
-## 開発状況
+## 更新と公開
 
-要件定義の段階です。アプリケーションの実装とサイトの公開はこれからです。
+[GitHub Actions](https://github.com/kkk3030/knowledge-hub/actions/workflows/collect.yml) で毎時7分・37分に収集を予定しています。実行時刻は混雑などで遅れる場合があります。main へのコード更新と Run workflow でも実行できます。Pages の Source は GitHub Actions を指定します。
 
-## 初期版で予定している機能
+公開日時が分かる記事は直近72時間、日時不明の記事は末尾に表示します。各配信元の先頭50件から重複を除き、最大300件を掲載します。本文は転載しません。取得失敗時は成功分だけを掲載し、失敗した配信元を表示します。全件失敗または記事が0件の場合は公開を停止して前回の内容を維持します。
 
-- RSS、Atom、GitHub Releases から新着情報を定期収集し、重複をまとめる
-- カテゴリ、配信元、キーワードで記事を絞り込む
-- 一部の配信元で取得に失敗した場合は画面に状況を表示し、全件失敗時には前回の公開内容を維持する
+## 開発
 
-GitHub Actions で収集と検証を行い、静的サイトを GitHub Pages で公開する予定です。初期版では AI を使用しません。
+Python 3.12 と curl 8.4 以降を使います。リポジトリ直下で次を実行してください。
 
-## 開発資料
+```sh
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+python -m unittest
+python main.py
+python -m http.server 8000 --directory dist
+```
 
-[システム要件定義書 v0.1](docs/requirements.md) に機能・データ要件、リポジトリ構成案、15 項目の受入基準、開発手順をまとめています。
+http://localhost:8000/ で確認できます。APIキーやデータベースは不要です。
+
+[配信元設定](config/sources.json) の url に公開RSS・AtomのHTTPS URL、または repository に GitHub の owner/repo を指定します。追加時は利用条件を確認してください。リダイレクトは追跡しません。enabled を false にすると収集を停止します。
+
+[システム要件定義書 v0.1](docs/requirements.md)
